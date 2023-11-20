@@ -15,8 +15,8 @@ class Line(val name: String) {
 }
 
 class Segment(
-  val stationOne: Station,
-  val stationTwo: Station,
+  val stationA: Station,
+  val stationB: Station,
   val linkLine: Line,
   val avgTime: Int
 )
