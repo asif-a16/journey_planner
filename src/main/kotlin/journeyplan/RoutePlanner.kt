@@ -2,7 +2,43 @@ package journeyplan
 
 // Add your code for the route planner in this file.
 
-class SubwayMap(val segments: List<Segment>)
+class SubwayMap(val segments: List<Segment>) {
+  fun routesFrom(origin: Station, destination: Station): List<Route> {
+    return findRoutes(origin, destination, mutableListOf())
+  }
+
+  private fun findRoutes(
+    origin: Station,
+    destination: Station,
+    visited: MutableList<Station>
+  ): List<Route> {
+    if (origin == destination) {
+      return listOf(Route(listOf()))
+    }
+
+    visited.add(origin)
+
+    val routes = mutableListOf<Route>()
+
+    for (segment in segments.filter {
+      it.stationA == origin &&
+        it.stationB !in visited
+    }) {
+      val subRoutes = findRoutes(
+        segment.stationB,
+        destination,
+        visited.toMutableList()
+      )
+
+      for (subRoute in subRoutes) {
+        val newRoute = Route(listOf(segment) + subRoute.segments)
+        routes.add(newRoute)
+      }
+    }
+
+    return routes
+  }
+}
 
 object StnFac {
   private val stations = mutableMapOf<String, Station>()
@@ -12,6 +48,10 @@ object StnFac {
   }
 }
 
+fun main() {
+  println(londonUnderground().routesFrom(StnFac.getStn("South Kensington"), StnFac.getStn("Notting Hill Gate")))
+}
+
 class Route(val segments: List<Segment>)
 
 fun londonUnderground(): SubwayMap {
@@ -19,10 +59,10 @@ fun londonUnderground(): SubwayMap {
   val piccadillyLine = Line("Piccadilly")
   val districtLine = Line("District")
 
-  val southKenStn = Station("South Kensington")
-  val nottingHillStn = Station("Notting Hill Gate")
-  val northActonStn = Station("North Acton")
-  val earlsCourtStn = Station("Earl's Court")
+  val southKenStn = StnFac.getStn("South Kensington")
+  val nottingHillStn = StnFac.getStn("Notting Hill Gate")
+  val northActonStn = StnFac.getStn("North Acton")
+  val earlsCourtStn = StnFac.getStn("Earl's Court")
 
   val southKenToEarlsCourt = Segment(
     southKenStn,
