@@ -4,6 +4,14 @@ package journeyplan
 
 class SubwayMap(val segments: List<Segment>)
 
+object StnFac {
+  private val stations = mutableMapOf<String, Station>()
+
+  fun getStn(name: String): Station {
+    return stations.getOrPut(name) { Station(name) }
+  }
+}
+
 class Route(val segments: List<Segment>)
 
 fun londonUnderground(): SubwayMap {
