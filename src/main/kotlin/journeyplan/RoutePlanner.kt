@@ -47,6 +47,14 @@ class Route(val segments: List<Segment>) {
     }
     return segments.joinToString(separator = "\n") { it.toString() }
   }
+
+  fun duration(): Int {
+    var total = 0
+    for (seg in segments) {
+      total += seg.avgTime
+    }
+    return total
+  }
 }
 
 fun printRoutes(routes: List<Route>) {
@@ -66,7 +74,7 @@ fun printRoutes(routes: List<Route>) {
   }
 
   for ((routeIndex, route) in routes.withIndex()) {
-    println("Route ${routeIndex + 1}:\n$route\n")
+    println("Route ${routeIndex + 1} - ${route.duration()} minutes:\n$route\n")
   }
 }
 
