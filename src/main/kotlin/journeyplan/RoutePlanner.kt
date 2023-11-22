@@ -40,10 +40,28 @@ class SubwayMap(val segments: List<Segment>) {
   }
 }
 
-class Route(val segments: List<Segment>)
+class Route(val segments: List<Segment>) {
+  override fun toString(): String {
+    if (segments.isEmpty()) {
+      return "Route: Direct (no segments)"
+    }
+    return segments.joinToString(separator = "\n") { it.toString() }
+  }
+}
+
+fun printRoutes(routes: List<Route>) {
+  if (routes.isEmpty()) {
+    println("No routes found.")
+    return
+  }
+
+  for ((routeIndex, route) in routes.withIndex()) {
+    println("Route ${routeIndex + 1}:\n$route\n")
+  }
+}
 
 fun main() {
-  println(londonUnderground().routesFrom(southKenStn, northActonStn))
+  printRoutes(londonUnderground().routesFrom(southKenStn, northActonStn))
 }
 
 val southKenStn = Station("South Kensington")
