@@ -55,10 +55,16 @@ fun printRoutes(routes: List<Route>) {
     return
   }
 
-  println( // prints from origin station to destination station
-    "\n${routes[0].segments[0].stationA} to" +
-      " ${routes[0].segments.last().stationB}\n"
-  )
+  if (routes[0].segments.isEmpty()) {
+    println("Route: Direct (no segments)")
+    return
+  } else {
+    println( // prints from origin station to destination station
+      "\n${routes[0].segments[0].stationA} to" +
+        " ${routes[0].segments.last().stationB}\n"
+    )
+  }
+
   for ((routeIndex, route) in routes.withIndex()) {
     println("Route ${routeIndex + 1}:\n$route\n")
   }
