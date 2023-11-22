@@ -17,5 +17,5 @@ class Segment(
   val avgTime: Int
 ) {
   override fun toString(): String =
-    "  Segment: $stationA to $stationB via $linkLine (Time: $avgTime mins)"
+    "  - $stationA to $stationB via $linkLine (Time: $avgTime mins)"
 }
