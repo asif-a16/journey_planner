@@ -4,9 +4,6 @@ package journeyplan
 
 class Station(val name: String) {
   override fun toString(): String = name
-  override fun equals(other: Any?): Boolean = other is Station &&
-    other.name == name
-  override fun hashCode(): Int = name.hashCode()
 }
 
 class Line(val name: String) {

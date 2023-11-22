@@ -40,29 +40,21 @@ class SubwayMap(val segments: List<Segment>) {
   }
 }
 
-object StnFac {
-  private val stations = mutableMapOf<String, Station>()
-
-  fun getStn(name: String): Station {
-    return stations.getOrPut(name) { Station(name) }
-  }
-}
+class Route(val segments: List<Segment>)
 
 fun main() {
-  println(londonUnderground().routesFrom(StnFac.getStn("South Kensington"), StnFac.getStn("Notting Hill Gate")))
+  println(londonUnderground().routesFrom(southKenStn, northActonStn))
 }
 
-class Route(val segments: List<Segment>)
+val southKenStn = Station("South Kensington")
+val nottingHillStn = Station("Notting Hill Gate")
+val northActonStn = Station("North Acton")
+val earlsCourtStn = Station("Earl's Court")
 
 fun londonUnderground(): SubwayMap {
   val centralLine = Line("Central")
   val piccadillyLine = Line("Piccadilly")
   val districtLine = Line("District")
-
-  val southKenStn = StnFac.getStn("South Kensington")
-  val nottingHillStn = StnFac.getStn("Notting Hill Gate")
-  val northActonStn = StnFac.getStn("North Acton")
-  val earlsCourtStn = StnFac.getStn("Earl's Court")
 
   val southKenToEarlsCourt = Segment(
     southKenStn,
