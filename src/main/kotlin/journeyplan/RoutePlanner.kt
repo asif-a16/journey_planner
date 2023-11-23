@@ -87,21 +87,34 @@ fun printRoutes(routes: List<Route>) {
 }
 
 fun main() {
-  printRoutes(londonUnderground().routesFrom(southKenStn, northActonStn))
+  printRoutes(londonUnderground().routesFrom(northActonStn, westminster))
 }
 
 val southKenStn = Station("South Kensington")
 val nottingHillStn = Station("Notting Hill Gate")
 val northActonStn = Station("North Acton")
 val earlsCourtStn = Station("Earl's Court")
+val westminster = Station("Westminster")
 
 fun londonUnderground(): SubwayMap {
   val centralLine = Line("Central")
-  val piccadillyLine = Line("Piccadilly")
+  val circleLine = Line("Circle")
   val districtLineW = Line("District Westbound")
   val districtLineE = Line("District Eastbound")
   val districtLineS = Line("District Southbound")
 
+  val southKenToWestminsterC = Segment(
+    southKenStn,
+    westminster,
+    circleLine,
+    10
+  )
+  val southKenToWestminsterD = Segment(
+    southKenStn,
+    westminster,
+    districtLineE,
+    7
+  )
   val southKenToEarlsCourt = Segment(
     southKenStn,
     earlsCourtStn,
@@ -129,13 +142,13 @@ fun londonUnderground(): SubwayMap {
   val southKenToNottingHill = Segment(
     southKenStn,
     nottingHillStn,
-    piccadillyLine,
+    circleLine,
     16
   )
   val nottingHillToSouthKen = Segment(
     nottingHillStn,
     southKenStn,
-    piccadillyLine,
+    circleLine,
     18
   )
   val nottingHillToNorthActon = Segment(
@@ -160,7 +173,9 @@ fun londonUnderground(): SubwayMap {
       southKenToNottingHill,
       nottingHillToSouthKen,
       nottingHillToNorthActon,
-      northActonToNottingHill
+      northActonToNottingHill,
+      southKenToWestminsterC,
+      southKenToWestminsterD
     )
   )
 }
