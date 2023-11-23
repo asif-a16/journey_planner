@@ -2,7 +2,19 @@ package journeyplan
 
 // Add your code for modelling public transport networks in this file.
 
-class Station(val name: String) {
+class Station(val name: String, val linesServed: List<Line>) {
+  private var isOpen: Boolean = true
+
+  fun close() {
+    isOpen = false
+  }
+
+  fun open() {
+    isOpen = true
+  }
+
+  fun isOpen(): Boolean = isOpen
+
   override fun toString(): String = name
 }
 
