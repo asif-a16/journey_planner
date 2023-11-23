@@ -132,7 +132,7 @@ fun routesToString(routes: List<Route>): String {
 }
 
 fun main() {
-  earlsCourtStn.close()
+  highStKenStn.close()
   println(
     routesToString(
       londonUnderground().routesFrom(
