@@ -4,7 +4,8 @@ package journeyplan
 
 class SubwayMap(val segments: List<Segment>) {
   fun routesFrom(origin: Station, destination: Station): List<Route> {
-    return findRoutes(origin, destination, mutableListOf())
+    val routes = findRoutes(origin, destination, mutableListOf())
+    return routes.sortedBy { it.duration() }
   }
 
   private fun findRoutes(
