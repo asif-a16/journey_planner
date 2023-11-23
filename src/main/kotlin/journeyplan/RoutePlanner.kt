@@ -3,15 +3,21 @@ package journeyplan
 // Add your code for the route planner in this file.
 
 class SubwayMap(val segments: List<Segment>) {
-  fun routesFrom(origin: Station, destination: Station): List<Route> {
-    val routes = findRoutes(origin, destination, mutableListOf())
-    return routes.sortedBy { it.duration() }
+  fun routesFrom(
+    origin: Station,
+    destination: Station,
+    sortCriteria: (Route) -> Int = { route -> route.segments.sumOf { it.avgTime } }, // Default: minimize duration
+    avoidStations: List<Station> = listOf()
+  ): List<Route> {
+    val routes = findRoutes(origin, destination, mutableListOf(), avoidStations)
+    return routes.sortedBy(sortCriteria)
   }
 
   private fun findRoutes(
     origin: Station,
     destination: Station,
-    visited: MutableList<Station>
+    visited: MutableList<Station>,
+    avoidStations: List<Station>
   ): List<Route> {
     if (origin == destination) {
       return listOf(Route(listOf()))
@@ -21,16 +27,8 @@ class SubwayMap(val segments: List<Segment>) {
 
     val routes = mutableListOf<Route>()
 
-    for (segment in segments.filter {
-      it.stationA == origin &&
-        it.stationB !in visited
-    }) {
-      val subRoutes = findRoutes(
-        segment.stationB,
-        destination,
-        visited.toMutableList()
-      )
-
+    for (segment in segments.filter { it.stationA == origin && it.stationB !in visited && it.stationB !in avoidStations }) {
+      val subRoutes = findRoutes(segment.stationB, destination, visited.toMutableList(), avoidStations)
       for (subRoute in subRoutes) {
         val newRoute = Route(listOf(segment) + subRoute.segments)
         routes.add(newRoute)
@@ -87,7 +85,15 @@ fun printRoutes(routes: List<Route>) {
 }
 
 fun main() {
-  printRoutes(londonUnderground().routesFrom(northActonStn, westminster))
+  printRoutes(
+    londonUnderground().routesFrom(
+      northActonStn,
+      westminster,
+      avoidStations = listOf(
+        earlsCourtStn
+      )
+    )
+  )
 }
 
 val southKenStn = Station("South Kensington")
