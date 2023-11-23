@@ -98,30 +98,32 @@ val earlsCourtStn = Station("Earl's Court")
 fun londonUnderground(): SubwayMap {
   val centralLine = Line("Central")
   val piccadillyLine = Line("Piccadilly")
-  val districtLine = Line("District")
+  val districtLineW = Line("District Westbound")
+  val districtLineE = Line("District Eastbound")
+  val districtLineS = Line("District Southbound")
 
   val southKenToEarlsCourt = Segment(
     southKenStn,
     earlsCourtStn,
-    districtLine,
+    districtLineW,
     4
   )
   val earlsCourtToSouthKen = Segment(
     earlsCourtStn,
     southKenStn,
-    districtLine,
+    districtLineE,
     3
   )
   val earlsCourtToNottingHill = Segment(
     earlsCourtStn,
     nottingHillStn,
-    districtLine,
+    districtLineE,
     4
   )
   val nottingHillToEarlsCourt = Segment(
     nottingHillStn,
     earlsCourtStn,
-    districtLine,
+    districtLineS,
     7
   )
   val southKenToNottingHill = Segment(
