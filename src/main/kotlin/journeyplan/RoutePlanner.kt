@@ -55,6 +55,10 @@ class Route(val segments: List<Segment>) {
     }
     return total
   }
+
+  fun numChanges(): Int {
+    return (segments.distinctBy { it.linkLine }).size - 1
+  }
 }
 
 fun printRoutes(routes: List<Route>) {
@@ -74,7 +78,10 @@ fun printRoutes(routes: List<Route>) {
   }
 
   for ((routeIndex, route) in routes.withIndex()) {
-    println("Route ${routeIndex + 1} - ${route.duration()} minutes:\n$route\n")
+    println(
+      "Route ${routeIndex + 1} - ${route.duration()} minutes," +
+        " ${route.numChanges()} changes:\n$route\n"
+    )
   }
 }
 
