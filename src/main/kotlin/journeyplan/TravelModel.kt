@@ -7,6 +7,17 @@ class Station(val name: String) {
 }
 
 class Line(val name: String) {
+  private var isSuspended: Boolean = false
+
+  fun suspend() {
+    isSuspended = true
+  }
+
+  fun resume() {
+    isSuspended = false
+  }
+
+  fun isInService(): Boolean = !isSuspended
   override fun toString(): String = "$name Line"
 }
 

@@ -30,7 +30,8 @@ class SubwayMap(val segments: List<Segment>) {
 
     for (segment in segments.filter {
       it.stationA == origin && it.stationB !in
-        visited && it.stationB !in avoidStations
+        visited && it.stationB !in avoidStations &&
+        it.linkLine.isInService()
     }) {
       val subRoutes = findRoutes(
         segment.stationB,
@@ -98,9 +99,6 @@ fun main() {
     londonUnderground().routesFrom(
       northActonStn,
       westminster,
-      avoidStations = listOf(
-        earlsCourtStn
-      )
     )
   )
 }
@@ -111,12 +109,13 @@ val northActonStn = Station("North Acton")
 val earlsCourtStn = Station("Earl's Court")
 val westminster = Station("Westminster")
 
+val centralLine = Line("Central")
+val circleLine = Line("Circle")
+val districtLineW = Line("District Westbound")
+val districtLineE = Line("District Eastbound")
+val districtLineS = Line("District Southbound")
+
 fun londonUnderground(): SubwayMap {
-  val centralLine = Line("Central")
-  val circleLine = Line("Circle")
-  val districtLineW = Line("District Westbound")
-  val districtLineE = Line("District Eastbound")
-  val districtLineS = Line("District Southbound")
 
   val southKenToWestminsterC = Segment(
     southKenStn,
