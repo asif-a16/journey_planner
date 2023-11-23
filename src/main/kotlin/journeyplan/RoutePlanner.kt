@@ -6,7 +6,8 @@ class SubwayMap(val segments: List<Segment>) {
   fun routesFrom(
     origin: Station,
     destination: Station,
-    sortCriteria: (Route) -> Int = { route -> route.segments.sumOf { it.avgTime } }, // Default: minimize duration
+    sortCriteria: (Route) -> Int =
+      { route -> route.segments.sumOf { it.avgTime } },
     avoidStations: List<Station> = listOf()
   ): List<Route> {
     val routes = findRoutes(origin, destination, mutableListOf(), avoidStations)
@@ -27,8 +28,16 @@ class SubwayMap(val segments: List<Segment>) {
 
     val routes = mutableListOf<Route>()
 
-    for (segment in segments.filter { it.stationA == origin && it.stationB !in visited && it.stationB !in avoidStations }) {
-      val subRoutes = findRoutes(segment.stationB, destination, visited.toMutableList(), avoidStations)
+    for (segment in segments.filter {
+      it.stationA == origin && it.stationB !in
+        visited && it.stationB !in avoidStations
+    }) {
+      val subRoutes = findRoutes(
+        segment.stationB,
+        destination,
+        visited.toMutableList(),
+        avoidStations
+      )
       for (subRoute in subRoutes) {
         val newRoute = Route(listOf(segment) + subRoute.segments)
         routes.add(newRoute)
