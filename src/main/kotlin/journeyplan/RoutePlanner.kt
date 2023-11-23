@@ -65,9 +65,38 @@ class SubwayMap(val segments: List<Segment>) {
 class Route(val segments: List<Segment>) {
   override fun toString(): String {
     if (segments.isEmpty()) {
-      return "Route: Direct (no segments)"
+      return "Direct route (no segments)"
     }
-    return segments.joinToString(separator = "\n") { it.toString() }
+
+    val summarizedSegments = mutableListOf<String>()
+    var currentSegment = segments[0]
+    var totalTime = currentSegment.avgTime
+
+    for (i in 1 until segments.size) {
+      val nextSegment = segments[i]
+
+      if (currentSegment.linkLine == nextSegment.linkLine &&
+        nextSegment.stationA.isOpen()
+      ) {
+        totalTime += nextSegment.avgTime
+      } else {
+        summarizedSegments.add(
+          "${currentSegment.stationA} to" +
+            " ${segments[i - 1].stationB} via ${currentSegment.linkLine}" +
+            " (Time: $totalTime mins)"
+        )
+        currentSegment = nextSegment
+        totalTime = nextSegment.avgTime
+      }
+    }
+
+    summarizedSegments.add(
+      "${currentSegment.stationA} to" +
+        " ${segments.last().stationB} via ${currentSegment.linkLine}" +
+        " (Time: $totalTime mins)"
+    )
+
+    return summarizedSegments.joinToString(separator = "\n")
   }
 
   fun duration(): Int {
@@ -83,36 +112,33 @@ class Route(val segments: List<Segment>) {
   }
 }
 
-fun printRoutes(routes: List<Route>) {
+fun routesToString(routes: List<Route>): String {
   if (routes.isEmpty()) {
-    println("No routes found.")
-    return
+    return "No routes found."
   }
 
   if (routes[0].segments.isEmpty()) {
-    println("Route: Direct (no segments)")
-    return
+    return "Route: Direct (no segments)"
   } else {
-    println( // prints from origin station to destination station
-      "\n${routes[0].segments[0].stationA} to" +
-        " ${routes[0].segments.last().stationB}\n"
-    )
-  }
+    var routeMsg = "\n${routes[0].segments[0].stationA} to" +
+      " ${routes[0].segments.last().stationB}\n\n"
+    for ((routeIndex, route) in routes.withIndex()) {
+      routeMsg += "Route ${routeIndex + 1} - ${route.duration()} minutes," +
+        " ${route.numChanges()} changes:\n$route\n\n"
+    }
 
-  for ((routeIndex, route) in routes.withIndex()) {
-    println(
-      "Route ${routeIndex + 1} - ${route.duration()} minutes," +
-        " ${route.numChanges()} changes:\n$route\n"
-    )
+    return routeMsg
   }
 }
 
 fun main() {
-  highStKenStn.close()
-  printRoutes(
-    londonUnderground().routesFrom(
-      northActonStn,
-      westminster,
+  earlsCourtStn.close()
+  println(
+    routesToString(
+      londonUnderground().routesFrom(
+        northActonStn,
+        westminster
+      )
     )
   )
 }
