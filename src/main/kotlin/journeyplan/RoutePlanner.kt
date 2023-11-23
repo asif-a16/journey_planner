@@ -81,7 +81,7 @@ class Route(val segments: List<Segment>) {
         totalTime += nextSegment.avgTime
       } else {
         summarizedSegments.add(
-          "${currentSegment.stationA} to" +
+          "  - ${currentSegment.stationA} to" +
             " ${segments[i - 1].stationB} via ${currentSegment.linkLine}" +
             " (Time: $totalTime mins)"
         )
@@ -91,7 +91,7 @@ class Route(val segments: List<Segment>) {
     }
 
     summarizedSegments.add(
-      "${currentSegment.stationA} to" +
+      "  - ${currentSegment.stationA} to" +
         " ${segments.last().stationB} via ${currentSegment.linkLine}" +
         " (Time: $totalTime mins)"
     )
@@ -132,7 +132,6 @@ fun routesToString(routes: List<Route>): String {
 }
 
 fun main() {
-  highStKenStn.close()
   println(
     routesToString(
       londonUnderground().routesFrom(
@@ -145,34 +144,15 @@ fun main() {
 
 val centralLine = Line("Central")
 val circleLine = Line("Circle")
-val districtLineW = Line("District Westbound")
-val districtLineE = Line("District Eastbound")
+val districtLineWE = Line("District West/Eastbound")
 val districtLineS = Line("District Southbound")
 
-val southKenStn = Station(
-  "South Kensington",
-  listOf(circleLine, districtLineE, districtLineW)
-)
-val highStKenStn = Station(
-  "High Street Kensington",
-  listOf(districtLineS)
-)
-val nottingHillStn = Station(
-  "Notting Hill Gate",
-  listOf(centralLine, districtLineS)
-)
-val northActonStn = Station(
-  "North Acton",
-  listOf(centralLine)
-)
-val earlsCourtStn = Station(
-  "Earl's Court",
-  listOf(districtLineS, districtLineE, districtLineW)
-)
-val westminster = Station(
-  "Westminster",
-  listOf(circleLine, districtLineW, districtLineE)
-)
+val southKenStn = Station("South Kensington")
+val highStKenStn = Station("High Street Kensington")
+val nottingHillStn = Station("Notting Hill Gate")
+val northActonStn = Station("North Acton")
+val earlsCourtStn = Station("Earl's Court")
+val westminster = Station("Westminster")
 
 fun londonUnderground(): SubwayMap {
 
@@ -197,25 +177,25 @@ fun londonUnderground(): SubwayMap {
   val southKenToWestminsterD = Segment(
     southKenStn,
     westminster,
-    districtLineE,
+    districtLineWE,
     7
   )
   val southKenToEarlsCourt = Segment(
     southKenStn,
     earlsCourtStn,
-    districtLineW,
+    districtLineWE,
     4
   )
   val earlsCourtToSouthKen = Segment(
     earlsCourtStn,
     southKenStn,
-    districtLineE,
+    districtLineWE,
     3
   )
   val earlsCourtToNottingHill = Segment(
     earlsCourtStn,
     nottingHillStn,
-    districtLineE,
+    districtLineWE,
     4
   )
   val southKenToNottingHill = Segment(
