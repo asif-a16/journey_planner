@@ -61,8 +61,8 @@ class ExtensionsTest {
 
   @Test
   fun `can optimise for duration`() {
-
-    val routes = map.routesFrom(southKensington, victoria, { it.duration() })
+    // default sort is by duration
+    val routes = map.routesFrom(southKensington, victoria)
     assertEquals(2, routes.size)
 
     assertEquals(10, routes[0].duration())
