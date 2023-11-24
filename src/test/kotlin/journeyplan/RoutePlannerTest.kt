@@ -89,6 +89,59 @@ class RoutePlannerTest {
   }
 
   @Test
+  fun `avoids stations`() {
+    assertEquals(
+      """
+        
+        North Acton to Westminster
+
+        Route 1 - 30 minutes, 2 changes:
+          - North Acton to Notting Hill Gate via Central Line (Time: 13 mins)
+          - Notting Hill Gate to Earl's Court via District Southbound Line (Time: 7 mins)
+          - Earl's Court to Westminster via District West/Eastbound Line (Time: 10 mins)
+        
+        Route 2 - 41 minutes, 1 changes:
+          - North Acton to Notting Hill Gate via Central Line (Time: 13 mins)
+          - Notting Hill Gate to Westminster via Circle Line (Time: 28 mins)
+        
+
+      """.trimIndent(),
+      routesToString(
+        londonUnderground().routesFrom(
+          northActonStn,
+          westminster,
+          avoidStations = listOf(
+            southKenStn
+          )
+        )
+      )
+    )
+
+    assertEquals(
+      """
+        
+        North Acton to Westminster
+
+        Route 1 - 41 minutes, 1 changes:
+          - North Acton to Notting Hill Gate via Central Line (Time: 13 mins)
+          - Notting Hill Gate to Westminster via Circle Line (Time: 28 mins)
+        
+
+      """.trimIndent(),
+      routesToString(
+        londonUnderground().routesFrom(
+          northActonStn,
+          westminster,
+          avoidStations = listOf(
+            southKenStn,
+            earlsCourtStn
+          )
+        )
+      )
+    )
+  }
+
+  @Test
   fun `orders by number of changes`() {
     assertEquals(
       """

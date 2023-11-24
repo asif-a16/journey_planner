@@ -39,22 +39,17 @@ class SubwayMap(val segments: List<Segment>) {
 
       val stationB = segment.stationB
       val nextSegments = segments.filter {
-        it.stationA ==
-          stationB && it.line.isInService()
+        it.stationA == stationB && it.line.isInService()
       }
       // skips if station is closed or to be avoided
-      if (!segment.stationA.isOpen() || (segment.stationA in avoidStations)
-        && previousLine != null && previousLine != segment.line &&
+      if (!segment.stationA.isOpen() || (segment.stationA in avoidStations) &&
+        previousLine != null && previousLine != segment.line &&
         segment.stationA != destination
       ) {
         continue
       }
 
-      if (stationB.isOpen() || nextSegments.any {
-          it.line ==
-            segment.line
-        }
-      ) {
+      if (stationB.isOpen() || nextSegments.any { it.line == segment.line }) {
         val subRoutes = findRoutes(
           stationB,
           destination,
@@ -148,7 +143,7 @@ fun main() {
       londonUnderground().routesFrom(
         northActonStn,
         westminster,
-        avoidStations = listOf(southKenStn)
+        avoidStations = listOf(southKenStn, earlsCourtStn)
       )
     )
   )
