@@ -130,6 +130,15 @@ class RoutePlannerTest {
   }
 
   @Test
+  fun `handles destination station closed`() {
+    southKenStn.close()
+    assertEquals(
+      "No routes found.".trimIndent(),
+      routesToString(londonUnderground().routesFrom(northActonStn, southKenStn))
+    )
+  }
+
+  @Test
   fun `closing and opening stations works`() {
     earlsCourtStn.close()
     assertEquals(

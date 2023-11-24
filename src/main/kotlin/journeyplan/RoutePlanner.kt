@@ -42,7 +42,9 @@ class SubwayMap(val segments: List<Segment>) {
         it.stationA ==
           stationB && it.line.isInService()
       }
-      if (!segment.stationA.isOpen() && previousLine != null && previousLine != segment.line && segment.stationA != destination) {
+      if (!segment.stationA.isOpen() && previousLine != null &&
+        previousLine != segment.line && segment.stationA != destination
+      ) {
         continue
       }
 
