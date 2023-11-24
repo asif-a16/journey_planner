@@ -143,7 +143,7 @@ fun main() {
       londonUnderground().routesFrom(
         northActonStn,
         westminster,
-        avoidStations = listOf(southKenStn, earlsCourtStn)
+        avoidStations = listOf(southKenStn)
       )
     )
   )

@@ -189,6 +189,7 @@ class RoutePlannerTest {
       "No routes found.".trimIndent(),
       routesToString(londonUnderground().routesFrom(northActonStn, southKenStn))
     )
+    southKenStn.open()
   }
 
   @Test
