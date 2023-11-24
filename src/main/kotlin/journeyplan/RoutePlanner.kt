@@ -42,7 +42,7 @@ class SubwayMap(val segments: List<Segment>) {
         it.stationA == stationB && it.line.isInService()
       }
       // skips if station is closed or to be avoided
-      if (!segment.stationA.isOpen() || (segment.stationA in avoidStations) &&
+      if ((!segment.stationA.isOpen() || (segment.stationA in avoidStations)) &&
         previousLine != null && previousLine != segment.line &&
         segment.stationA != destination
       ) {
@@ -138,12 +138,12 @@ fun routesToString(routes: List<Route>): String {
 }
 
 fun main() {
+  highStKenStn.close()
   println(
     routesToString(
       londonUnderground().routesFrom(
         northActonStn,
-        westminster,
-        avoidStations = listOf(southKenStn)
+        westminster
       )
     )
   )
