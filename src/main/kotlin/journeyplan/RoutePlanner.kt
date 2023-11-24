@@ -21,6 +21,9 @@ class SubwayMap(val segments: List<Segment>) {
     avoidStations: List<Station>,
     previousLine: Line? = null
   ): List<Route> {
+    if (!destination.isOpen()) {
+      return listOf()
+    }
     if (origin == destination) {
       return listOf(Route(listOf()))
     }
@@ -31,17 +34,21 @@ class SubwayMap(val segments: List<Segment>) {
 
     for (segment in segments.filter {
       it.stationA == origin && it.stationB !in
-        visited && it.linkLine.isInService()
+        visited && it.line.isInService()
     }) {
+
       val stationB = segment.stationB
       val nextSegments = segments.filter {
         it.stationA ==
-          stationB && it.linkLine.isInService()
+          stationB && it.line.isInService()
+      }
+      if (!segment.stationA.isOpen() && previousLine != null && previousLine != segment.line && segment.stationA != destination) {
+        continue
       }
 
       if (stationB.isOpen() || nextSegments.any {
-          it.linkLine ==
-            segment.linkLine
+          it.line ==
+            segment.line
         }
       ) {
         val subRoutes = findRoutes(
@@ -49,7 +56,7 @@ class SubwayMap(val segments: List<Segment>) {
           destination,
           visited.toMutableList(),
           avoidStations,
-          segment.linkLine
+          segment.line
         )
         for (subRoute in subRoutes) {
           val newRoute = Route(listOf(segment) + subRoute.segments)
@@ -75,14 +82,14 @@ class Route(val segments: List<Segment>) {
     for (i in 1 until segments.size) {
       val nextSegment = segments[i]
 
-      if (currentSegment.linkLine == nextSegment.linkLine &&
+      if (currentSegment.line == nextSegment.line &&
         nextSegment.stationA.isOpen()
       ) {
         totalTime += nextSegment.avgTime
       } else {
         summarizedSegments.add(
           "  - ${currentSegment.stationA} to" +
-            " ${segments[i - 1].stationB} via ${currentSegment.linkLine}" +
+            " ${segments[i - 1].stationB} via ${currentSegment.line}" +
             " (Time: $totalTime mins)"
         )
         currentSegment = nextSegment
@@ -92,7 +99,7 @@ class Route(val segments: List<Segment>) {
 
     summarizedSegments.add(
       "  - ${currentSegment.stationA} to" +
-        " ${segments.last().stationB} via ${currentSegment.linkLine}" +
+        " ${segments.last().stationB} via ${currentSegment.line}" +
         " (Time: $totalTime mins)"
     )
 
@@ -108,7 +115,7 @@ class Route(val segments: List<Segment>) {
   }
 
   fun numChanges(): Int {
-    return (segments.distinctBy { it.linkLine }).size - 1
+    return (segments.distinctBy { it.line }).size - 1
   }
 }
 
@@ -132,11 +139,12 @@ fun routesToString(routes: List<Route>): String {
 }
 
 fun main() {
+  earlsCourtStn.close()
   println(
     routesToString(
       londonUnderground().routesFrom(
         northActonStn,
-        westminster
+        southKenStn
       )
     )
   )
